@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Outer Heaven</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0a0c14;color:#fff;font:18px/1.5 system-ui,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{max-width:640px;width:100%}h1{font-size:40px;margin:0 0 6px}p{color:#b8bfd6;margin:0 0 20px}a{display:block;background:#fff;color:#000;text-decoration:none;font-weight:600;font-size:24px;border-radius:14px;padding:18px 24px;margin:0 0 14px;outline:0}a:focus{box-shadow:0 0 0 5px #5b8cff}[hidden]{display:none}</style></head>
+<body><main><h1>Outer Heaven</h1><p id="t">Die App wird gleich geladen. Danach auf „Installieren“ drücken.</p>
+<a id="tcl" data-an="1" href="https://raw.githubusercontent.com/Jiruhba/outer-heaven/main/tcl/OuterHeaven.apk">Für TCL laden</a>
+<a id="firetv" data-an="1" href="https://raw.githubusercontent.com/Jiruhba/outer-heaven/main/firetv/OuterHeaven.apk" hidden>Für Fire TV laden</a></main>
+<script>
+/* Der Downloader meldet am TCL "Smart TV Pro … Mobile" (28.12.2026), ein Fire TV "AFT…"; Handys haben einen Touchschirm.
+   Jedes Gerät bekommt nur seine eigene App.  data-an="1": diese Ausgabe ist schon oben. */
+(function () {
+  var u = navigator.userAgent, art = /\bAFT|Fire TV/i.test(u) ? 'firetv' : /Android/i.test(u) && (/Smart TV|TCL|Google TV|BRAVIA/i.test(u) || !navigator.maxTouchPoints) ? 'tcl' : '', t = document.getElementById('t'), $ = function (i) { return document.getElementById(i); };
+  if (!art) { $('tcl').hidden = true; t.textContent = 'Diese Adresse bitte am Fernseher in der App „Downloader“ eintippen.'; return; }
+  $(art === 'tcl' ? 'firetv' : 'tcl').hidden = true;
+  if ($(art).getAttribute('data-an') !== '1') { $(art).hidden = true; t.textContent = 'Die App für dieses Gerät ist noch nicht fertig.'; return; }
+  $(art).hidden = false; $(art).focus(); setTimeout(function () { location.href = $(art).href; }, 1500);
+})();
+</script></body></html>
