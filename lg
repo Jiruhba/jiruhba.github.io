@@ -1,0 +1,17 @@
+{
+ "paging": {
+  "page": 1,
+  "count": 1,
+  "maxPage": 1,
+  "itemsTotal": 1
+ },
+ "packages": [
+  {
+   "id": "app.tivibro.tv",
+   "title": "Outer Heaven",
+   "iconUri": "https://jiruhba.github.io/lg.png",
+   "manifestUrl": "https://raw.githubusercontent.com/Jiruhba/outer-heaven/main/webos/manifest.json",
+   "shortDescription": "Fernsehen, Filme und Serien mit dem eigenen Zugang"
+  }
+ ]
+}
